@@ -95,4 +95,12 @@ const MEMBERS = [
     roleClass: "member",
     badges: ["member"]
   },
+    {
+    id: "natka123",
+    name: "Natka123",
+    avatar: "https://cdn.discordapp.com/avatars/1340010016576376954/e01030ae464ec42e5f8ca4e23a82fb79.png?size=512",
+    role: "Member",
+    roleClass: "female-member",
+    badges: ["member"]
+  },
 ];
