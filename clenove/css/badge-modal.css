@@ -15,7 +15,7 @@
     gap: 20px;
 
     position: fixed;
-    top: 50dvh;
+    top: 50vh;
     left: 50%;
     z-index: 1000;
 
@@ -32,7 +32,8 @@
 #owner-badge:target,
 #staff-badge:target,
 #sponsor-badge:target,
-#member-badge:target {
+#member-badge:target,
+#christmas26-badge:target {
     display: flex;
     box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.75);
 }
@@ -73,6 +74,7 @@
 
 .badge-icon-box img {
     width: 100px;
+    height: 100px;
 }
 
 .badge-name {
