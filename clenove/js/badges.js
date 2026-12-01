@@ -52,5 +52,14 @@ const BADGES = {
     rarityClass: "uncommon",
     smallIcon: "img/member-badge-icon-small.webp",
     bigIcon: "img/member-badge-icon-big.webp"
+  },
+  christmas26: {
+    modalId: "christmas26-badge",
+    name: "Christmas 2026",
+    desc: "Tento odznak dostal každý, kdo se<br>účastnil vánočního eventu",
+    rarity: "Rare",
+    rarityClass: "rare",
+    smallIcon: "img/christmas26-badge-icon-small.webp",
+    bigIcon: "img/christmas26-badge-icon-big.webp"
   }
 };
