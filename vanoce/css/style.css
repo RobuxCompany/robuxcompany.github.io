@@ -1,0 +1,64 @@
+.rbxc {
+    margin-top: 20px;
+    width: 200px;
+    height: 45px;
+    background-color: rgba(80, 80, 80, 0.1);
+    backdrop-filter: blur(8px);
+
+    position: fixed;
+    z-index: 1001;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    border: 1.5px solid #cccccc50;
+    border-radius: 40px;
+
+    color: rgb(143, 143, 143);
+    font-size: 0.9rem;
+
+    transition: 200ms ease-in-out;
+
+    cursor: grab;
+}
+
+.rbxc span {
+    font-size: 0.9rem;
+    font-family: Roboto, sans-serif;
+    font-weight: 300;
+    pointer-events: none;
+}
+
+.rbxc:hover {
+    transition: 200ms ease-in-out;
+    border: 1.5px solid #cccccc80;
+    transform: translateY(-2px);
+}
+
+.rbxc img {
+    width: 20px;
+    pointer-events: none;
+}
+
+.copyright {
+    width: 100%;
+    height: 45px;
+    background-color: #1a1a1a;
+
+    position: fixed;
+    bottom: 0;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+
+    border-top: 1px solid #cccccc50;
+
+    color: #919191;
+    font-family: Outfit;
+    font-weight: 500;
+}
