@@ -1,0 +1,125 @@
+* {
+    user-select: none;
+}
+
+body {
+    background-image: url('/img/christmas-bg-1920x1080.png');
+    background-attachment: fixed;
+    background-position: right;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    width: 100%;
+    min-height: 100dvh;
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    overflow-x: hidden;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+
+    gap: 20px;
+
+    cursor: default;
+}
+
+.calendar-header {
+    width: 90%;
+    height: 60px;
+    border: 1px solid #ff808010;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+
+    margin-top: 100px;
+    color: transparent;
+    font-family: Montserrat;
+    font-weight: 600;
+    font-size: 1.4rem;
+
+    background-image: linear-gradient(#ffd1d1, #ff5050);
+    background-clip: text;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.calendar-container {
+    margin-top: 10px;
+    margin-bottom: 80px;
+    display: flex;
+    width: 90%;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.calendar-box {
+    background-color: rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: 200ms ease-in-out;
+    width: 150px;
+    height: 150px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    color: #ffffff33;
+    font-family: Outfit;
+    font-weight: 600;
+    font-size: 4rem;
+
+    cursor: not-allowed;
+}
+
+.calendar-box:hover {
+    background-color: rgba(255, 255, 255, 0.01);
+    transition: 200ms ease-in-out;
+    transform: scale(1);
+    font-size: 4.05rem;
+    backdrop-filter: blur(15px);
+}
+
+.last-box {
+    width: calc(10 * 150px + 10 * 150px);
+}
+
+.unlocked {
+    background-color: rgba(255, 255, 255, 0.02);
+    color: #d9d9d9;
+    cursor: pointer;
+    border: 3px solid #dbdbdb;
+    box-sizing: border-box;
+}
+
+.unlocked:hover {
+    background-color: rgba(0, 0, 0, 0.001);
+    transition: 200ms ease-in-out;
+    transform: scale(1.01);
+    font-size: 4rem;
+    backdrop-filter: blur(15px);
+}
+
+.unlocked:active {
+    transition: 50ms ease-in-out;
+    transform: scale(1);
+}
+
+.last-unlocked {
+    border: 3px solid #7fffe8;
+    color: #8bdecf;
+    font-size: 5rem;
+}
