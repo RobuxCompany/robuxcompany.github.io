@@ -18,8 +18,20 @@ const ADVENT_DAYS = {
     icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
   },
   4: {
-    unlocked: false,
+    unlocked: true,
     title: 'Den 4',
+    desc: '',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+  },
+  5: {
+    unlocked: true,
+    title: 'Den 5',
+    desc: '',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+  },
+  6: {
+    unlocked: true,
+    title: 'Den 6',
     desc: '',
     icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
   },
