@@ -3,7 +3,8 @@ const ADVENT_DAYS = {
     unlocked: true,
     title: 'Den 1',
     desc: 'Začínáme...',
-    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
+    audio: '/vanoce/audio/drzpicuuztomass.mp3'
   },
   2: {
     unlocked: true,
