@@ -14,24 +14,126 @@ const ADVENT_DAYS = {
   3: {
     unlocked: true,
     title: 'Den 3',
-    desc: 'Jsi připraven na hádanku?',
+    desc: 'Jsi připraven na odhalení kódu pro vyzvednutí odznaku?',
     icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
   },
   4: {
     unlocked: true,
     title: 'Den 4',
-    desc: '',
+    desc: 'A X',
     icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
   },
   5: {
     unlocked: true,
     title: 'Den 5',
-    desc: '',
+    desc: 'B M',
     icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
   },
   6: {
     unlocked: true,
     title: 'Den 6',
+    desc: 'C A',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+  },
+  7: {
+    unlocked: false,
+    title: 'Den 7',
+    desc: 'D S',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+  },
+  8: {
+    unlocked: false,
+    title: 'Den 8',
+    desc: '',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+  },
+  9: {
+    unlocked: false,
+    title: 'Den 9',
+    desc: '',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+  },
+  10: {
+    unlocked: false,
+    title: 'Den 10',
+    desc: '',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+  },
+  11: {
+    unlocked: false,
+    title: 'Den 11',
+    desc: '',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+  },
+  12: {
+    unlocked: false,
+    title: 'Den 12',
+    desc: '',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+  },
+  13: {
+    unlocked: false,
+    title: 'Den 13',
+    desc: '',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+  },
+  14: {
+    unlocked: false,
+    title: 'Den 14',
+    desc: '',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+  },
+  15: {
+    unlocked: false,
+    title: 'Den 15',
+    desc: '',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+  },
+  16: {
+    unlocked: false,
+    title: 'Den 16',
+    desc: '',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+  },
+  17: {
+    unlocked: false,
+    title: 'Den 17',
+    desc: '',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+  },
+  18: {
+    unlocked: false,
+    title: 'Den 18',
+    desc: '',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+  },
+  19: {
+    unlocked: false,
+    title: 'Den 19',
+    desc: '',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+  },
+  20: {
+    unlocked: false,
+    title: 'Den 20',
+    desc: '',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+  },
+  21: {
+    unlocked: false,
+    title: 'Den 21',
+    desc: '',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+  },
+  22: {
+    unlocked: false,
+    title: 'Den 22',
+    desc: '',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+  },
+  23: {
+    unlocked: false,
+    title: 'Den 23',
     desc: '',
     icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
   },
