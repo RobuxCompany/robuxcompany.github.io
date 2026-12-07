@@ -37,7 +37,7 @@ const ADVENT_DAYS = {
     icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
   },
   7: {
-    unlocked: false,
+    unlocked: true,
     title: 'Den 7',
     desc: 'D S',
     icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
