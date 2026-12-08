@@ -58,7 +58,8 @@ const ADVENT_DAYS = {
     unlocked: false,
     title: 'Den 9',
     desc: '',
-    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
+    audio: '/vanoce/audio/ja-chci-delat-vrrr-houska.mp3'
   },
   10: {
     unlocked: false,
