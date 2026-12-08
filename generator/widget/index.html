@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Widget GeneratorㆍRobux Company s.r.o.</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            margin-top: 0;
+            font-weight: 600;
+        }
+
+        .controls {
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            border: 1px solid #333;
+            max-width: 1100px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        label {
+            font-size: 0.85rem;
+            color: #b2b2b2;
+        }
+
+        input, select, button {
+            font-family: 'Outfit', sans-serif;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: #2a2a2a;
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        input[type="file"] {
+            padding: 7px 10px;
+            cursor: pointer;
+            max-width: 230px;
+        }
+
+        button {
+            background: #58b900;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: auto;
+            padding: 11px 18px;
+        }
+
+        button:hover {
+            background: #67d600;
+        }
+
+        .preview-container {
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #1a1a1a;
+            background-image: 
+                linear-gradient(45deg, #242424 25%, transparent 25%), 
+                linear-gradient(-45deg, #242424 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #242424 75%), 
+                linear-gradient(-45deg, transparent 75%, #242424 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100%;
+            max-height: 70vh;
+            width: auto;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Widget GeneratorㆍRobux Company s.r.o.</h2>
+
+    <div class="controls">
+        <div class="control-group">
+            <label for="logoUpload">Vlastní logo (PNG / WebP / SVG)</label>
+            <input type="file" id="logoUpload" accept="image/*">
+        </div>
+
+        <div class="control-group">
+            <label for="serverName">Název (Servername)</label>
+            <input type="text" id="serverName" value="Robux Company s.r.o.">
+        </div>
+
+        <div class="control-group">
+            <label for="roleName">Role</label>
+            <input type="text" id="roleName" value="Owner">
+        </div>
+
+        <div class="control-group">
+            <label for="resolution">Rozlišení / Formát plátna</label>
+            <select id="resolution">
+                <option value="1920x2360" selected>Medal Widget (1920 × 2360)</option>
+                <option value="1080x1920">IG Story (1080 × 1920)</option>
+                <option value="1080x1350">IG Post Portrait (1080 × 1350)</option>
+                <option value="1080x1080">Square (1080 × 1080)</option>
+                <option value="2560x1440">2K QHD (2560 × 1440)</option>
+                <option value="3840x2160">4K UHD (3840 × 2160)</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label for="scaleSelect">Velikost obsahu</label>
+            <div style="display: flex; gap: 6px;">
+                <select id="scaleSelect">
+                    <option value="1" selected>1x (Plná)</option>
+                    <option value="0.75">0.75x</option>
+                    <option value="0.5">0.5x</option>
+                    <option value="custom">Custom</option>
+                </select>
+                <input type="number" id="customScale" value="0.85" step="0.05" min="0.1" max="2" style="width: 75px; display: none;">
+            </div>
+        </div>
+
+
+        <div class="control-group">
+            <label for="bgType">Pozadí</label>
+            <select id="bgType">
+                <option value="transparent" selected>Průhledné (Transparent)</option>
+                <option value="black">Černé (#000000)</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label for="format">Soubor</label>
+            <select id="format">
+                <option value="image/png">PNG (Bezztrátový)</option>
+                <option value="image/webp">WebP (Vysoká kvalita)</option>
+            </select>
+        </div>
+
+        <button id="downloadBtn">Stáhnout obrázek</button>
+    </div>
+
+    <div class="preview-container">
+        <canvas id="canvas"></canvas>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        const logoUpload = document.getElementById('logoUpload');
+        const serverInput = document.getElementById('serverName');
+        const roleInput = document.getElementById('roleName');
+        const resSelect = document.getElementById('resolution');
+        const bgSelect = document.getElementById('bgType');
+        const formatSelect = document.getElementById('format');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        const scaleSelect = document.getElementById('scaleSelect');
+        const customScaleInput = document.getElementById('customScale');
+
+        scaleSelect.addEventListener('change', () => {
+            customScaleInput.style.display = scaleSelect.value === 'custom' ? 'block' : 'none';
+            render();
+        });
+        customScaleInput.addEventListener('input', render);
+
+        let currentLogo = new Image();
+        let isLogoLoaded = false;
+
+        currentLogo.onload = () => {
+            isLogoLoaded = true;
+            render();
+        };
+
+        currentLogo.onerror = () => {
+            isLogoLoaded = false;
+            render();
+        };
+
+        currentLogo.src = 'img/green-rbux-icon-smaller.png';
+
+        logoUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    currentLogo = img;
+                    isLogoLoaded = true;
+                    render();
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function render() {
+            const [width, height] = resSelect.value.split('x').map(Number);
+            canvas.width = width;
+            canvas.height = height;
+
+            ctx.clearRect(0, 0, width, height);
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+
+            if (bgSelect.value === 'black') {
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(0, 0, width, height);
+            }
+
+            // Základní rozměry 1:1 podle CSS
+            const baseIcon = 200;
+            const baseGap = 25;
+            const baseServerFont = 32;
+            const baseRoleFont = 24;
+
+            // Změření reálné šířky nejdelšího textu při základním písmu
+            ctx.font = `600 ${baseServerFont}px "Outfit", sans-serif`;
+            const serverTextW = ctx.measureText(serverInput.value).width;
+
+            ctx.font = `400 ${baseRoleFont}px "Outfit", sans-serif`;
+            const roleTextW = ctx.measureText(roleInput.value).width;
+
+            // Celková základní šířka a výška obsahu
+            const baseContentW = Math.max(baseIcon, serverTextW, roleTextW);
+            const baseContentH = baseIcon + baseGap + baseServerFont + baseGap + baseRoleFont;
+            
+            // Responzivní měřítko, aby obsah zabral ~82 % plátna (na šířku i výšku)
+            const userScale = scaleSelect.value === 'custom' 
+                ? (parseFloat(customScaleInput.value) || 1) 
+                : parseFloat(scaleSelect.value);
+
+            const scaleFactor = Math.min(
+                (width * 0.82) / baseContentW,
+                (height * 0.82) / baseContentH
+            ) * userScale;
+
+            const iconSize = baseIcon * scaleFactor;
+            const gap = baseGap * scaleFactor;
+            const serverFontSize = baseServerFont * scaleFactor;
+            const roleFontSize = baseRoleFont * scaleFactor;
+
+            const totalContentHeight = iconSize + gap + serverFontSize + gap + roleFontSize;
+            let currentY = (height - totalContentHeight) / 2;
+
+            // 1. Ikona
+            if (isLogoLoaded) {
+                const aspect = currentLogo.width / currentLogo.height;
+                let drawW = iconSize;
+                let drawH = iconSize;
+
+                if (aspect > 1) {
+                    drawH = iconSize / aspect;
+                } else {
+                    drawW = iconSize * aspect;
+                }
+
+                const drawX = (width - drawW) / 2;
+                const drawY = currentY + (iconSize - drawH) / 2;
+                ctx.drawImage(currentLogo, drawX, drawY, drawW, drawH);
+            } else {
+                ctx.strokeStyle = '#555';
+                ctx.lineWidth = 2 * scaleFactor;
+                ctx.setLineDash([8 * scaleFactor, 8 * scaleFactor]);
+                ctx.strokeRect((width - iconSize) / 2, currentY, iconSize, iconSize);
+                ctx.setLineDash([]);
+                
+                ctx.fillStyle = '#777';
+                ctx.font = `400 ${16 * scaleFactor}px "Outfit", sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('Nahraj logo', width / 2, currentY + iconSize / 2);
+            }
+
+            currentY += iconSize + gap;
+
+            // 2. Název (.servername)
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `600 ${serverFontSize}px "Outfit", sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            ctx.fillText(serverInput.value, width / 2, currentY);
+            currentY += serverFontSize + gap;
+
+            // 3. Role (.role)
+            ctx.fillStyle = '#b2b2b2';
+            ctx.font = `400 ${roleFontSize}px "Outfit", sans-serif`;
+            ctx.fillText(roleInput.value, width / 2, currentY);
+        }
+
+
+        downloadBtn.addEventListener('click', () => {
+            const format = formatSelect.value;
+            const ext = format === 'image/png' ? 'png' : 'webp';
+            const resName = resSelect.options[resSelect.selectedIndex].text.split(' ')[0].toLowerCase();
+            const dataUrl = canvas.toDataURL(format, 1.0);
+
+            const link = document.createElement('a');
+            link.download = `rbxc-${resName}.${ext}`;
+            link.href = dataUrl;
+            link.click();
+        });
+
+        [serverInput, roleInput, resSelect, bgSelect].forEach(el => {
+            el.addEventListener('input', render);
+        });
+
+        document.fonts.ready.then(() => {
+            render();
+        });
+    </script>
+</body>
+</html>
