@@ -4,7 +4,7 @@ const ADVENT_DAYS = {
     title: 'Den 1',
     desc: 'Začínáme...',
     icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
-    audio: '/vanoce/audio/drzpicuuztomass.mp3'
+    audio: '/vanoce/audio/drz-picu-uz-tomass.mp3'
   },
   2: {
     unlocked: true,
@@ -31,7 +31,7 @@ const ADVENT_DAYS = {
     title: 'Den 5',
     desc: 'B M',
     icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
-    audio: '/vanoce/audio/citatodsrdce-tomass.mp3'
+    audio: '/vanoce/audio/citat-od-srdce-tomass.mp3'
   },
   6: {
     unlocked: true,

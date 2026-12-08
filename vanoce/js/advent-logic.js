@@ -19,7 +19,7 @@ function otevritDen(den) {
   // Pokud má den nastavené audio, spustíme ho na 20 % hlasitosti
   if (dayData && dayData.audio) {
     aktualniAudio = new Audio(dayData.audio);
-    aktualniAudio.volume = 0.1; // 0.2 = 20% hlasitost (rozsah je 0.0 až 1.0)
+    aktualniAudio.volume = 0.2; // 0.2 = 20% hlasitost (rozsah je 0.0 až 1.0)
     aktualniAudio.play().catch(err => console.log("Prohlížeč zablokoval zvuk:", err));
   }
 }
