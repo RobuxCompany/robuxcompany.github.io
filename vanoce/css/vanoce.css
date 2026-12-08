@@ -77,12 +77,27 @@ body {
     align-items: center;
     gap: 10px;
 
-    color: #ffffff33;
+    color: #beae8a;
     font-family: Outfit;
     font-weight: 600;
     font-size: 4rem;
 
     cursor: not-allowed;
+
+    position: relative;
+}
+
+.calendar-box::before {
+    content: '';
+    position: absolute;
+    background: url('/vanoce/img/thin-gift-wrap-icon.webp');
+    width: 100%;
+    height: 100%;
+    background-size: 150px;
+    background-repeat: repeat;
+    background-attachment: fixed;
+    z-index: -51;
+    transform: scale(1);
 }
 
 .calendar-box:hover {
@@ -97,12 +112,38 @@ body {
     width: calc(10 * 150px + 10 * 150px);
 }
 
+.last-box::before {
+    content: '';
+    position: absolute;
+    background: url('/vanoce/img/thin-gift-wrap-icon.webp');
+    width: 100%;
+    height: 100%;
+    background-size: 150px;
+    background-repeat: repeat;
+    background-attachment: fixed;
+    z-index: -51;
+    transform: scale(1);
+}
+
 .unlocked {
     background-color: rgba(255, 255, 255, 0.02);
-    color: #d9d9d9;
+    color: #c2dcbb;
     cursor: pointer;
-    border: 3px solid #dbdbdb;
+    border: 2px solid #92ff7c;
     box-sizing: border-box;
+}
+
+.unlocked::before {
+    content: '';
+    position: absolute;
+    background: url('/vanoce/img/opened-gift-wrap-icon.webp');
+    width: 100%;
+    height: 100%;
+    background-size: 150px;
+    background-repeat: repeat;
+    background-attachment: fixed;
+    z-index: -51;
+    transform: scale(1);
 }
 
 .unlocked:hover {
@@ -119,7 +160,20 @@ body {
 }
 
 .last-unlocked {
-    border: 3px solid #7fffe8;
-    color: #8bdecf;
+    border: 3px solid #ff3eb5;
+    color: #ec90d8;
     font-size: 5rem;
+}
+
+.last-unlocked::before {
+    content: '';
+    position: absolute;
+    background: url('/vanoce/img/last-opened-gift-wrap-icon.webp');
+    width: 100%;
+    height: 100%;
+    background-size: 150px;
+    background-repeat: repeat;
+    background-attachment: fixed;
+    z-index: -51;
+    transform: scale(1);
 }

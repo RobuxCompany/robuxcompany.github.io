@@ -16,7 +16,8 @@ const ADVENT_DAYS = {
     unlocked: true,
     title: 'Den 3',
     desc: 'Jsi připraven na odhalení kódu pro vyzvednutí odznaku?',
-    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
+    audio: '/vanoce/audio/a-ted-grg-tomass.mp3'
   },
   4: {
     unlocked: true,
@@ -36,19 +37,22 @@ const ADVENT_DAYS = {
     unlocked: true,
     title: 'Den 6',
     desc: 'C A',
-    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
+    audio: '/vanoce/audio/mne-se-to-zas-domrdalo-ja.mp3'
   },
   7: {
     unlocked: true,
     title: 'Den 7',
     desc: 'D S',
-    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
+    audio: '/vanoce/audio/mastil-mliko-dusan.mp3'
   },
   8: {
-    unlocked: false,
+    unlocked: true,
     title: 'Den 8',
-    desc: '',
-    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+    desc: 'E R',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
+    audio: '/vanoce/audio/more-tunak-ja.mp3'
   },
   9: {
     unlocked: false,
