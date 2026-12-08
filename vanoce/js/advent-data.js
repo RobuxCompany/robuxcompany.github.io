@@ -22,13 +22,15 @@ const ADVENT_DAYS = {
     unlocked: true,
     title: 'Den 4',
     desc: 'A X',
-    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
+    audio: '/vanoce/audio/popovej-ptak-tomass.mp3'
   },
   5: {
     unlocked: true,
     title: 'Den 5',
     desc: 'B M',
-    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
+    audio: '/vanoce/audio/citatodsrdce-tomass.mp3'
   },
   6: {
     unlocked: true,
@@ -37,7 +39,7 @@ const ADVENT_DAYS = {
     icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
   },
   7: {
-    unlocked: false,
+    unlocked: true,
     title: 'Den 7',
     desc: 'D S',
     icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
@@ -142,6 +144,7 @@ const ADVENT_DAYS = {
     unlocked: false,
     title: 'Den 24',
     desc: '',
-    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
+    audio: '/vanoce/audio/eueuh-tomass.mp3'
   },
 };
