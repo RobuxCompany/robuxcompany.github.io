@@ -5,7 +5,7 @@ const MEMBERS = [
     avatar: "https://japi.rest/discord/v1/user/827205435399602206/avatar?animated=true",
     role: "Owner",
     roleClass: "owner", // owner-box a role owner
-    badges: ["owner", "staff", "oneyear", "sponsor", "vip", "christmas26", "member"] // ["owner", "oneyear"]
+    badges: ["owner", "staff", "oneyear", "sponsor", "vip", "member"] // ["owner", "oneyear"]
   },
   {
     id: "sorix141",
@@ -17,11 +17,11 @@ const MEMBERS = [
   },
   {
     id: "melancholy.is.my.sin",
-    name: "Melancholy Angel",
+    name: "Bella of Angst",
     avatar: "https://japi.rest/discord/v1/user/880051981832560660/avatar?animated=true",
-    role: "Sponsor",
-    roleClass: "sponsor",
-    badges: ["oneyear", "sponsor", "vip", "member"]
+    role: "VIP",
+    roleClass: "vip",
+    badges: ["oneyear", "vip", "member"]
   },
   {
     id: "tvojemama690_40600",
@@ -30,6 +30,14 @@ const MEMBERS = [
     role: "VIP",
     roleClass: "vip",
     badges: ["oneyear", "vip", "member"]
+  },
+  {
+    id: "natka123",
+    name: "Natka123",
+    avatar: "https://japi.rest/discord/v1/user/1340010016576376954/avatar?animated=true",
+    role: "Member",
+    roleClass: "female-member",
+    badges: ["member"]
   },
   {
     id: "koutynejsouzlocin",
@@ -63,14 +71,6 @@ const MEMBERS = [
     roleClass: "member",
     badges: ["oneyear", "member"]
   },
-/*   {
-    id: "qwerty_op",
-    name: "Qwerty_OP",
-    avatar: "https://cdn.discordapp.com/avatars/1160645179498311741/f6af7673e6583729bdcce3831ea0ff36.png?size=512",
-    role: "Member",
-    roleClass: "member",
-    badges: ["oneyear", "member"]
-  }, */
   {
     id: "ognam222",
     name: "El Beatbox",
@@ -91,14 +91,6 @@ const MEMBERS = [
     id: "hejkys",
     name: "hejkys",
     avatar: "https://japi.rest/discord/v1/user/1567225445982675034/avatar?animated=true",
-    role: "Member",
-    roleClass: "member",
-    badges: ["member"]
-  },
-  {
-    id: "natka123",
-    name: "Natka123",
-    avatar: "https://japi.rest/discord/v1/user/1340010016576376954/avatar?animated=true",
     role: "Member",
     roleClass: "member",
     badges: ["member"]
