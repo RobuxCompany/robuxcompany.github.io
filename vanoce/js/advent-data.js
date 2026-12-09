@@ -55,9 +55,9 @@ const ADVENT_DAYS = {
     audio: '/vanoce/audio/more-tunak-ja.mp3'
   },
   9: {
-    unlocked: false,
+    unlocked: true,
     title: 'Den 9',
-    desc: '',
+    desc: 'F 0',
     icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
     audio: '/vanoce/audio/ja-chci-delat-vrrr-houska.mp3'
   },
