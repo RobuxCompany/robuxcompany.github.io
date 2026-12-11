@@ -69,10 +69,11 @@ const ADVENT_DAYS = {
     audio: '/vanoce/audio/vlci-mliko-ja.mp3'
   },
   11: {
-    unlocked: false,
+    unlocked: true,
     title: 'Den 11',
-    desc: '',
-    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+    desc: 'H U',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
+    audio: '/vanoce/audio/bliti-tomass.mp3'
   },
   12: {
     unlocked: false,
