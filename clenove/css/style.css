@@ -92,14 +92,49 @@ body {
     position: fixed;
     bottom: 0;
 
+    box-sizing: border-box;
+
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
 
+    padding: 0 20px;
+
     border-top: 1px solid #cccccc50;
 
-    color: rgb(145, 145, 145);
-    font-family: Roboto;
-    font-weight: 300;
+    color: #919191;
+    font-family: Outfit;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.footer-madeby {
+    position: absolute;
+    right: 40px;
+    font-weight: 400;
+    color: #9e8dc2;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.footer-madeby img {
+    width: 20px;
+    aspect-ratio: 1 / 1;
+    border-radius: 100%;
+}
+
+@media (max-width: 800px) {
+    .copyright {
+        justify-content: flex-start; 
+        font-size: 0.85rem;
+    }
+
+    .footer-madeby {
+        right: 20px;
+    }
 }
