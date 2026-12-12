@@ -74,7 +74,19 @@
     position: absolute;
     right: 40px;
     font-weight: 400;
-    color: #8f7fb2;
+    color: #9e8dc2;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.footer-madeby img {
+    width: 20px;
+    aspect-ratio: 1 / 1;
+    border-radius: 100%;
 }
 
 @media (max-width: 800px) {
