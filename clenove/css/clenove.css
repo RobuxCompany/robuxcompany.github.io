@@ -234,3 +234,13 @@
         linear-gradient(#1A1A1A, #1A1A1A),
         linear-gradient(0deg, #c97e23, #ff9a27);
 }
+
+#snowfall {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
