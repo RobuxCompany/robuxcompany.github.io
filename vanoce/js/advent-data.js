@@ -83,10 +83,11 @@ const ADVENT_DAYS = {
     audio: '/vanoce/audio/nasledne-ogrilujeme-tomass.mp3'
   },
   13: {
-    unlocked: false,
+    unlocked: true,
     title: 'Den 13',
     desc: 'J 2',
-    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
+    audio: '/vanoce/audio/yees-ja.mp3'
   },
   14: {
     unlocked: false,
