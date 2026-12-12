@@ -76,15 +76,16 @@ const ADVENT_DAYS = {
     audio: '/vanoce/audio/bliti-tomass.mp3'
   },
   12: {
-    unlocked: false,
+    unlocked: true,
     title: 'Den 12',
-    desc: '',
-    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+    desc: 'I X',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
+    audio: '/vanoce/audio/nasledne-ogrilujeme-tomass.mp3'
   },
   13: {
     unlocked: false,
     title: 'Den 13',
-    desc: '',
+    desc: 'J 2',
     icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
   },
   14: {
