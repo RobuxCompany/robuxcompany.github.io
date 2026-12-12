@@ -155,3 +155,9 @@ img {
         0px 0px 25px 0px rgba(105, 105, 255, 0.4),
         0px 0px 45px -5px rgba(93, 93, 234, 0.2);
 }
+
+@media (max-height: 800px) {
+    .christmas {
+        bottom: 90px;
+    }
+}
