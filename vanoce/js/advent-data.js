@@ -97,10 +97,11 @@ const ADVENT_DAYS = {
     audio: '/vanoce/audio/tak-to-pockej-houska.mp3'
   },
   15: {
-    unlocked: false,
+    unlocked: true,
     title: 'Den 15',
-    desc: '',
-    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+    desc: 'L 2',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
+    audio: '/vanoce/audio/skoc-ze-schodu-dusan.mp3'
   },
   16: {
     unlocked: false,
