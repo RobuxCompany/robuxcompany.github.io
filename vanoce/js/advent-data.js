@@ -113,14 +113,16 @@ const ADVENT_DAYS = {
   17: {
     unlocked: false,
     title: 'Den 17',
-    desc: '',
-    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+    desc: 'N C',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
+    audio: '/vanoce/audio/gloglo-ja.mp3'
   },
   18: {
     unlocked: false,
     title: 'Den 18',
-    desc: '',
-    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+    desc: 'O 0',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
+    audio: '/vanoce/audio/picoo-tomass.mp3'
   },
   19: {
     unlocked: false,
