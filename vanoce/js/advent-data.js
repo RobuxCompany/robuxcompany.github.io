@@ -104,10 +104,11 @@ const ADVENT_DAYS = {
     audio: '/vanoce/audio/skoc-ze-schodu-dusan.mp3'
   },
   16: {
-    unlocked: false,
+    unlocked: true,
     title: 'Den 16',
-    desc: '',
-    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+    desc: 'M 6',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
+    audio: '/vanoce/audio/zaraz-mi-ho-tam-tomass.mp3'
   },
   17: {
     unlocked: false,
