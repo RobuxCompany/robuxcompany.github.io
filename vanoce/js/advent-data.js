@@ -111,7 +111,7 @@ const ADVENT_DAYS = {
     audio: '/vanoce/audio/zaraz-mi-ho-tam-tomass.mp3'
   },
   17: {
-    unlocked: false,
+    unlocked: true,
     title: 'Den 17',
     desc: 'N C',
     icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
