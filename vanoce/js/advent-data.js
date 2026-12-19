@@ -125,10 +125,11 @@ const ADVENT_DAYS = {
     audio: '/vanoce/audio/picoo-tomass.mp3'
   },
   19: {
-    unlocked: false,
+    unlocked: true,
     title: 'Den 19',
-    desc: '',
-    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+    desc: 'P M',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
+    audio: '/vanoce/audio/ne-i-ten-talir-jsem-snedla-natka.mp3'
   },
   20: {
     unlocked: false,
