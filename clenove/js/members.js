@@ -32,6 +32,14 @@ const MEMBERS = [
     badges: ["oneyear", "vip", "member"]
   },
   {
+    id: "tukalom",
+    name: "NHX_Tukalom",
+    avatar: "https://japi.rest/discord/v1/user/1068521853385195611/avatar?animated=true",
+    role: "VIP",
+    roleClass: "vip",
+    badges: ["oneyear", "vip", "member"]
+  },
+  {
     id: "natka123",
     name: "Natka123",
     avatar: "https://japi.rest/discord/v1/user/1340010016576376954/avatar?animated=true",
@@ -43,14 +51,6 @@ const MEMBERS = [
     id: "koutynejsouzlocin",
     name: "m1aq5o",
     avatar: "https://japi.rest/discord/v1/user/827907733683437609/avatar?animated=true",
-    role: "Member",
-    roleClass: "member",
-    badges: ["oneyear", "member"]
-  },
-  {
-    id: "tukalom",
-    name: "NHX_Tukalom",
-    avatar: "https://japi.rest/discord/v1/user/1068521853385195611/avatar?animated=true",
     role: "Member",
     roleClass: "member",
     badges: ["oneyear", "member"]

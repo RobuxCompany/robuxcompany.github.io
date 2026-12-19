@@ -118,7 +118,7 @@ const ADVENT_DAYS = {
     audio: '/vanoce/audio/gloglo-ja.mp3'
   },
   18: {
-    unlocked: false,
+    unlocked: true,
     title: 'Den 18',
     desc: 'O 0',
     icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
