@@ -212,3 +212,28 @@ background-image: linear-gradient(#00aaff, #15d0ff);
         linear-gradient(#1A1A1A, #1A1A1A),
         linear-gradient(120deg, #cf75ff, #ff155b);
 }
+
+.user-detail-modal {
+    height: auto;
+    min-height: 440px;
+    max-width: 450px;
+    padding: 35px 25px;
+    gap: 14px;
+}
+
+.user-modal-meta {
+    font-size: 0.85rem;
+    color: #909090;
+    font-family: Roboto;
+    font-weight: 500;
+}
+
+.icon {
+    filter: brightness(1);
+    transition: filter 150ms ease-in-out, border-color 150ms ease-in-out;
+}
+
+.icon:hover {
+    filter: brightness(0.5);
+    border-color: #8d8d8d;
+}

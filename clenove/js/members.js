@@ -5,7 +5,9 @@ const MEMBERS = [
     avatar: "https://japi.rest/discord/v1/user/827205435399602206/avatar?animated=true",
     role: "Owner",
     roleClass: "owner", // owner-box a role owner
-    badges: ["owner", "staff", "kg", "oneyear", "sponsor", "vip", "member"] // ["owner", "oneyear"]
+    badges: ["owner", "staff", "kg", "oneyear", "sponsor", "vip", "member"],
+    bio: "Majitel a developer Robux Company s.r.o.",
+    joined: "16.9.2025"
   },
   {
     id: "sorix141",
