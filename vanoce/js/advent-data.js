@@ -132,10 +132,11 @@ const ADVENT_DAYS = {
     audio: '/vanoce/audio/ne-i-ten-talir-jsem-snedla-natka.mp3'
   },
   20: {
-    unlocked: false,
+    unlocked: true,
     title: 'Den 20',
-    desc: '',
-    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+    desc: 'Q P',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
+    audio: '/vanoce/audio/explozivni-koule-dusan.mp3'
   },
   21: {
     unlocked: false,
