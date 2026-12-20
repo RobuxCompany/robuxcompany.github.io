@@ -12,7 +12,13 @@ modalsContainer.innerHTML = `
       <div id="m-user-role-box" class="user-role">
           <span id="m-user-role" class="role"></span>
       </div>
-      <span class="badge-desc" id="m-user-bio" style="padding: 0 20px; margin-top: 10px;"></span>
+      <div class="level-ring-wrapper">
+          <div class="level-ring" id="m-user-level-ring" title="">
+              <div class="level-ring-inner" id="m-user-level-num">1</div>
+          </div>
+          <span class="level-label" id="m-user-level-pct">Level • 0%</span>
+      </div>
+      <span class="badge-desc" id="m-user-bio" style="padding: 0 20px;"></span>
       <div class="divider"></div>
       <div class="user-badges" id="m-user-badges" style="justify-content: center;"></div>
       <div class="user-modal-meta" id="m-user-meta" style="margin-top: 20px;"></div>
@@ -31,6 +37,40 @@ modalsContainer.innerHTML = `
       </div>
   </div>
 `;
+
+// Pomocná funkce pro načtení údajů o roli z roles.js
+function getRoleData(roleKey) {
+  return ROLES[roleKey] || {
+    name: roleKey || "Member",
+    priority: 0,
+    textGradient: "linear-gradient(#c2c2c2, #9e9e9e)",
+    borderGradient: "linear-gradient(180deg, #c2c2c2, #9e9e9e)",
+    glow: "none"
+  };
+}
+
+// Barvy podle úrovně (styl Steam: mění se každých 5 levelů)
+function getLevelColor(lvl) {
+  if (lvl >= 30) return "#ff155b"; // Impossible růžovo-červená
+  if (lvl >= 25) return "#94fffd"; // Mythic azurová
+  if (lvl >= 20) return "#ffb83d"; // Legendary zlatá
+  if (lvl >= 15) return "#ce88ff"; // Epic fialová
+  if (lvl >= 10) return "#00aaff"; // Rare modrá
+  if (lvl >= 5)  return "#62ff9c"; // Uncommon zelená
+  return "#9f9f9f";                // Common šedá (Level 1–4)
+}
+
+// Pomocná funkce pro výpočet dat z desetinného čísla levelu
+function getLevelData(rawLevel = 1) {
+  const whole = Math.floor(rawLevel);
+  const fraction = rawLevel - whole;
+  return {
+    whole,
+    percent: Math.round(fraction * 100),
+    degrees: Math.round(fraction * 360),
+    color: getLevelColor(whole)
+  };
+}
 
 // 2. Funkce pro otevření modalu ODZNAKU
 function openBadgeModal(badgeKey, event) {
@@ -62,14 +102,28 @@ function openUserModal(memberId) {
   document.getElementById("m-user-avatar").src = member.avatar;
   document.getElementById("m-user-name").textContent = member.name;
   
+  // Nastavení role z roles.js
+  const roleData = getRoleData(member.role);
   const roleBox = document.getElementById("m-user-role-box");
   const roleText = document.getElementById("m-user-role");
-  roleBox.className = `user-role ${member.roleClass}-box`;
-  roleText.className = `role ${member.roleClass}`;
-  roleText.textContent = member.role;
+  
+  roleBox.style.setProperty("--role-border", roleData.borderGradient);
+  roleBox.style.setProperty("--role-glow", roleData.glow);
+  roleText.style.setProperty("--role-text", roleData.textGradient);
+  roleText.textContent = roleData.name;
 
   document.getElementById("m-user-bio").textContent = member.bio || "Tento člen zatím nemá vyplněné bio.";
   document.getElementById("m-user-meta").innerHTML = member.joined ? `Členem od: ${member.joined}` : "";
+
+  // Nastavení level ringu v modalu
+  const lvl = getLevelData(member.level);
+  const ringEl = document.getElementById("m-user-level-ring");
+  ringEl.style.setProperty("--progress", `${lvl.degrees}deg`);
+  ringEl.style.setProperty("--ring-color", lvl.color);
+  ringEl.title = `Postup do levelu ${lvl.whole + 1}: ${lvl.percent}%`;
+
+  document.getElementById("m-user-level-num").textContent = lvl.whole;
+  document.getElementById("m-user-level-pct").textContent = `Level • ${lvl.percent}%`;
 
   // Odznaky uvnitř modalu uživatele (jdou také rozkliknout!)
   const modalBadges = document.getElementById("m-user-badges");
@@ -95,8 +149,25 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeModals();
 });
 
-// 4. Vykreslení karet členů (bez += uvnitř cyklu, což je mnohem rychlejší)
-usersContainer.innerHTML = MEMBERS.map(member => {
+// 4. Seřazení členů podle priority role a následně podle levelu
+const sortedMembers = [...MEMBERS].sort((a, b) => {
+  const prioA = getRoleData(a.role).priority;
+  const prioB = getRoleData(b.role).priority;
+
+  if (prioB !== prioA) {
+    return prioB - prioA;
+  }
+
+  const levelA = a.level ?? 1;
+  const levelB = b.level ?? 1;
+  return levelB - levelA;
+});
+
+// 5. Vykreslení karet členů
+usersContainer.innerHTML = sortedMembers.map(member => {
+  const lvl = getLevelData(member.level);
+  const roleData = getRoleData(member.role);
+
   const badgesHtml = member.badges.map(badgeKey => {
     const badge = BADGES[badgeKey];
     if (!badge) return "";
@@ -113,7 +184,16 @@ usersContainer.innerHTML = MEMBERS.map(member => {
             <img src="${member.avatar}" class="icon" style="cursor: pointer;" onclick="openUserModal('${member.id}')">
             <div class="user-text">
                 <span class="user-name">${member.name}</span>
-                <div class="user-role ${member.roleClass}-box"><span class="role ${member.roleClass}">${member.role}</span></div>
+                <div class="user-role" style="--role-border: ${roleData.borderGradient}; --role-glow: ${roleData.glow};">
+                    <span class="role" style="--role-text: ${roleData.textGradient};">${roleData.name}</span>
+                </div>
+            </div>
+
+            <!-- LEVEL RING VPRAVO NA KARTĚ -->
+            <div class="level-ring level-ring-card" 
+                 style="--progress: ${lvl.degrees}deg; --ring-color: ${lvl.color};"
+                 title="Level ${lvl.whole} (${lvl.percent}%)">
+                <div class="level-ring-inner">${lvl.whole}</div>
             </div>
         </div>
         <div class="divider"></div>
@@ -123,3 +203,29 @@ usersContainer.innerHTML = MEMBERS.map(member => {
     </div>
   `;
 }).join("");
+
+// Zavírání modalů kliknutím mimo okno
+document.addEventListener("click", (e) => {
+  const badgeModal = document.getElementById("badge-modal");
+  const userModal = document.getElementById("user-modal");
+
+  // Pokud kliknutí mířilo na avatar nebo odznak, modal nezavíráme (otevírá se)
+  if (e.target.closest(".icon") || e.target.closest(".user-badge")) {
+    return;
+  }
+
+  // 1. Pokud je otevřený modal odznaku a kliklo se mimo něj, zavře se jen ten
+  if (badgeModal.classList.contains("opened")) {
+    if (!badgeModal.contains(e.target)) {
+      closeBadgeModal();
+    }
+    return;
+  }
+
+  // 2. Pokud je otevřený jen modal uživatele a kliklo se mimo něj, zavře se
+  if (userModal.classList.contains("opened")) {
+    if (!userModal.contains(e.target)) {
+      closeModals();
+    }
+  }
+});
