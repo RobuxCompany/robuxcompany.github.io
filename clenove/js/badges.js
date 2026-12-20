@@ -61,5 +61,14 @@ const BADGES = {
     rarityClass: "rare",
     smallIcon: "img/christmas26-badge-icon-small.webp",
     bigIcon: "img/christmas26-badge-icon-big.webp"
+  },
+  kg: {
+    modalId: "kg-badge",
+    name: "Kemmerich gang Member",
+    desc: "Tento odznak mají pouze členové Kemmerich gangu",
+    rarity: "Legendary",
+    rarityClass: "legendary",
+    smallIcon: "img/kg-badge-icon-small.webp",
+    bigIcon: "img/kg-badge-icon-big.webp"
   }
 };

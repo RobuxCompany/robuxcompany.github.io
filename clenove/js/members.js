@@ -5,7 +5,7 @@ const MEMBERS = [
     avatar: "https://japi.rest/discord/v1/user/827205435399602206/avatar?animated=true",
     role: "Owner",
     roleClass: "owner", // owner-box a role owner
-    badges: ["owner", "staff", "oneyear", "sponsor", "vip", "member"] // ["owner", "oneyear"]
+    badges: ["owner", "staff", "kg", "oneyear", "sponsor", "vip", "member"] // ["owner", "oneyear"]
   },
   {
     id: "sorix141",
@@ -13,7 +13,7 @@ const MEMBERS = [
     avatar: "https://japi.rest/discord/v1/user/950389354457616384/avatar?animated=true",
     role: "Manager",
     roleClass: "manager",
-    badges: ["staff", "oneyear", "sponsor", "vip", "member"]
+    badges: ["staff", "kg", "oneyear", "sponsor", "vip", "member"]
   },
   {
     id: "melancholy.is.my.sin",

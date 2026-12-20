@@ -14,7 +14,8 @@
 }
 
 .user-box {
-    width: 300px;
+    min-width: 300px;
+    width: 400px;
     background-color: rgba(80, 80, 80, 0.25);
     backdrop-filter: blur(10px);
     border: 1px solid #b9b9b920;
