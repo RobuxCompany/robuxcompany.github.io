@@ -139,10 +139,11 @@ const ADVENT_DAYS = {
     audio: '/vanoce/audio/explozivni-koule-dusan.mp3'
   },
   21: {
-    unlocked: false,
+    unlocked: true,
     title: 'Den 21',
-    desc: '',
-    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+    desc: 'R A',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
+    audio: '/vanoce/audio/pico-osminozec-ja.mp3'
   },
   22: {
     unlocked: false,
