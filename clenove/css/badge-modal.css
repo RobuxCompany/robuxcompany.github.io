@@ -350,6 +350,11 @@ background-image: linear-gradient(#00aaff, #15d0ff);
     font-weight: 500;
     font-size: 90%;
     color: white;
+    cursor: pointer;
+}
+
+.social-bttn.no-link span {
+    cursor: default;
 }
 
 .social-bttn img {
