@@ -146,10 +146,11 @@ const ADVENT_DAYS = {
     audio: '/vanoce/audio/pico-osminozec-ja.mp3'
   },
   22: {
-    unlocked: false,
+    unlocked: true,
     title: 'Den 22',
-    desc: '',
-    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+    desc: 'S N',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
+    audio: '/vanoce/audio/jarvis-remove-his-balls-tomass.mp3'
   },
   23: {
     unlocked: false,
