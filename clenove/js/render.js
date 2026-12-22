@@ -18,6 +18,7 @@ modalsContainer.innerHTML = `
           </div>
           <span class="level-label" id="m-user-level-pct">Level • 0%</span>
       </div>
+      <div class="socials" id="m-user-socials"></div>
       <span class="badge-desc" id="m-user-bio" style="padding: 0 20px;"></span>
       <div class="divider"></div>
       <div class="user-badges" id="m-user-badges" style="justify-content: center;"></div>
@@ -49,26 +50,24 @@ function getRoleData(roleKey) {
   };
 }
 
-// Barvy podle úrovně (styl Steam: mění se každých 5 levelů)
-function getLevelColor(lvl) {
-  if (lvl >= 30) return "#ff155b"; // Impossible růžovo-červená
-  if (lvl >= 25) return "#94fffd"; // Mythic azurová
-  if (lvl >= 20) return "#ffb83d"; // Legendary zlatá
-  if (lvl >= 15) return "#ce88ff"; // Epic fialová
-  if (lvl >= 10) return "#00aaff"; // Rare modrá
-  if (lvl >= 5)  return "#62ff9c"; // Uncommon zelená
-  return "#9f9f9f";                // Common šedá (Level 1–4)
+// Načtení barev úrovně z levels.js
+function getLevelConfig(lvl) {
+  const match = LEVELS.find(item => lvl >= item.minLevel);
+  return match || { color: "#9f9f9f", trackColor: "#2a2a2a" };
 }
 
 // Pomocná funkce pro výpočet dat z desetinného čísla levelu
 function getLevelData(rawLevel = 1) {
   const whole = Math.floor(rawLevel);
   const fraction = rawLevel - whole;
+  const config = getLevelConfig(whole);
+
   return {
     whole,
     percent: Math.round(fraction * 100),
     degrees: Math.round(fraction * 360),
-    color: getLevelColor(whole)
+    color: config.color,
+    trackColor: config.trackColor
   };
 }
 
@@ -120,10 +119,37 @@ function openUserModal(memberId) {
   const ringEl = document.getElementById("m-user-level-ring");
   ringEl.style.setProperty("--progress", `${lvl.degrees}deg`);
   ringEl.style.setProperty("--ring-color", lvl.color);
+  ringEl.style.setProperty("--track-color", lvl.trackColor);
   ringEl.title = `Postup do levelu ${lvl.whole + 1}: ${lvl.percent}%`;
 
   document.getElementById("m-user-level-num").textContent = lvl.whole;
   document.getElementById("m-user-level-pct").textContent = `Level • ${lvl.percent}%`;
+
+  // Vykreslení sociálních sítí v modalu
+  const socialsContainer = document.getElementById("m-user-socials");
+  if (member.socials && Object.keys(member.socials).length > 0) {
+    socialsContainer.style.display = "flex";
+    socialsContainer.innerHTML = Object.entries(member.socials).map(([key, data]) => {
+      const config = SOCIALS[key];
+      if (!config || !data.username) return "";
+
+      const hasLink = Boolean(data.link);
+      const clickAttr = hasLink ? `onclick="window.open('${data.link}')"` : "";
+      const extraClass = hasLink ? "" : "no-link";
+
+      return `
+        <div class="social-bttn ${extraClass}" 
+             style="background-image: ${config.background}; border: ${config.border};"
+             ${clickAttr}>
+            <img src="${config.icon}" alt="${key}">
+            <span>${data.username}</span>
+        </div>
+      `;
+    }).join("");
+  } else {
+    socialsContainer.style.display = "none";
+    socialsContainer.innerHTML = "";
+  }
 
   // Odznaky uvnitř modalu uživatele (jdou také rozkliknout!)
   const modalBadges = document.getElementById("m-user-badges");
@@ -164,19 +190,44 @@ const sortedMembers = [...MEMBERS].sort((a, b) => {
 });
 
 // 5. Vykreslení karet členů
+const MAX_CARD_BADGES = 9; // Maximální počet slotů v jednom řádku na kartě
+
 usersContainer.innerHTML = sortedMembers.map(member => {
   const lvl = getLevelData(member.level);
   const roleData = getRoleData(member.role);
 
-  const badgesHtml = member.badges.map(badgeKey => {
-    const badge = BADGES[badgeKey];
-    if (!badge) return "";
-    return `
+  // Nejprve vyfiltrujeme jen platné odznaky, které existují v badges.js
+  const validBadges = member.badges.filter(key => BADGES[key]);
+  let badgesHtml = "";
+
+  if (validBadges.length > MAX_CARD_BADGES) {
+    // Vezmeme o 1 odznak méně, aby zbylo místo pro tlačítko "+X"
+    const visibleCount = MAX_CARD_BADGES - 1;
+    const hiddenCount = validBadges.length - visibleCount;
+
+    const visibleHtml = validBadges.slice(0, visibleCount).map(badgeKey => `
       <div class="user-badge" onclick="openBadgeModal('${badgeKey}', event)">
-          <img src="${badge.smallIcon}">
+          <img src="${BADGES[badgeKey].smallIcon}">
+      </div>
+    `).join("");
+
+    const moreHtml = `
+      <div class="user-badge user-badge-more" 
+           onclick="openUserModal('${member.id}')" 
+           title="Zobrazit všechny odznaky (${validBadges.length})">
+          +${hiddenCount}
       </div>
     `;
-  }).join("");
+
+    badgesHtml = visibleHtml + moreHtml;
+  } else {
+    // Pokud se vejdou všechny, vykreslíme je normálně
+    badgesHtml = validBadges.map(badgeKey => `
+      <div class="user-badge" onclick="openBadgeModal('${badgeKey}', event)">
+          <img src="${BADGES[badgeKey].smallIcon}">
+      </div>
+    `).join("");
+  }
 
   return `
     <div class="user-box" id="${member.id}">
@@ -191,7 +242,7 @@ usersContainer.innerHTML = sortedMembers.map(member => {
 
             <!-- LEVEL RING VPRAVO NA KARTĚ -->
             <div class="level-ring level-ring-card" 
-                 style="--progress: ${lvl.degrees}deg; --ring-color: ${lvl.color};"
+                 style="--progress: ${lvl.degrees}deg; --ring-color: ${lvl.color}; --track-color: ${lvl.trackColor};"
                  title="Level ${lvl.whole} (${lvl.percent}%)">
                 <div class="level-ring-inner">${lvl.whole}</div>
             </div>

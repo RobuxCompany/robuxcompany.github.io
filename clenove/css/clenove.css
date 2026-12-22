@@ -95,6 +95,8 @@
 
 .user-badges {
     width: 100%;
+    padding-top: 2px;
+    margin-top: -2px;
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
@@ -139,98 +141,6 @@
 .user-badge img {
     width: 25px;
     pointer-events: none;
-}
-
-/* ROLE */
-
-/* OWNER */
-.owner {
-    background-image: linear-gradient(#c1ffbb, #65ff51, #c1ffbb);
-}
-
-.owner-box {
-    background-image: 
-        linear-gradient(#1A1A1A, #1A1A1A),
-        linear-gradient(120deg, #65ff51, #c1ffbb, #65ff51, #c1ffbb, #65ff51);
-    box-shadow: 0 0 8px 2px #65ff5150;
-}
-
-/* MANAGER */
-.manager {
-    background-image: linear-gradient(#ff5e99, #ff7ea1);
-}
-
-.manager-box {
-    background-image: 
-        linear-gradient(#1A1A1A, #1A1A1A),
-        linear-gradient(120deg, #ff76a8, #ff2167);
-    box-shadow: 0 0 8px 2px #ff76a850;
-}
-
-/* SPONSOR */
-.sponsor {
-    background-image: linear-gradient(#d587ff, #ff8bf1);
-}
-
-.sponsor-box {
-    background-image: 
-        linear-gradient(#1A1A1A, #1A1A1A),
-        linear-gradient(45deg, #ffb0f6, #e06afb, #ffb0f6);
-}
-
-/* VIP */
-.vip {
-    background-image: linear-gradient(#fff6d4, #ffd373, #fff6d4);
-}
-
-.vip-box {
-    background-image: 
-        linear-gradient(#1A1A1A, #1A1A1A),
-        linear-gradient(45deg, #fff6d4, #ffd373, #fff6d4);
-}
-
-/* FEMALE MEMBER */
-.female-member {
-    background-image: linear-gradient(#ff98d6, #ff60ff, #ff98d6);
-}
-
-.female-member-box {
-    background-image: 
-        linear-gradient(#1A1A1A, #1A1A1A),
-        linear-gradient(45deg, #ff98d6, #ff60ff, #ff98d6);
-}
-
-/* MEMBER */
-.member {
-    background-image: linear-gradient(#adefff, #15e0ff, #adefff);
-}
-
-.member-box {
-    background-image: 
-        linear-gradient(#1A1A1A, #1A1A1A),
-        linear-gradient(0deg, #50ffff, #15a1ff, #50ffff);
-}
-
-/* FEMALE GUEST */
-.female-guest {
-    background-image: linear-gradient(#ff9eff, #ffbaf5, #ff9eff);
-}
-
-.female-guest-box {
-    background-image: 
-        linear-gradient(#1A1A1A, #1A1A1A),
-        linear-gradient(0deg, #ff9eff, #ffbaf5, #ff9eff);
-}
-
-/* GUEST */
-.guest {
-    background-image: linear-gradient(#c97e23, #ff9a27);
-}
-
-.guest-box {
-    background-image: 
-        linear-gradient(#1A1A1A, #1A1A1A),
-        linear-gradient(0deg, #c97e23, #ff9a27);
 }
 
 #snowfall {
