@@ -153,10 +153,11 @@ const ADVENT_DAYS = {
     audio: '/vanoce/audio/jarvis-remove-his-balls-tomass.mp3'
   },
   23: {
-    unlocked: false,
+    unlocked: true,
     title: 'Den 23',
-    desc: '',
-    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp'
+    desc: 'T Y',
+    icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
+    audio: '/vanoce/audio/tak-mi-je-z-toho-na-bliti-tomass.mp3'
   },
   24: {
     unlocked: false,
