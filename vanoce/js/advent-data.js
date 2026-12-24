@@ -160,9 +160,9 @@ const ADVENT_DAYS = {
     audio: '/vanoce/audio/tak-mi-je-z-toho-na-bliti-tomass.mp3'
   },
   24: {
-    unlocked: false,
+    unlocked: true,
     title: 'Den 24',
-    desc: '',
+    desc: 'U *<br><br><a href="https://forms.gle/uzHCjsvsm6CvPR9g9">Vyzvedni si odznak zde</a>',
     icon: '/vanoce/img/christmas-robux-icon-filled-full-300x300.webp',
     audio: '/vanoce/audio/eueuh-tomass.mp3'
   },
